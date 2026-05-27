@@ -1,0 +1,164 @@
+:root {
+    --primary: #ff6b81;
+    --secondary: #ff4757;
+    --gold: #f1c40f;
+    --bg: #fff5f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.heart-particle {
+    position: absolute;
+    color: var(--primary);
+    font-size: 20px;
+    pointer-events: none;
+    animation: flyUp 3s linear forwards;
+    z-index: 10;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    background: var(--primary);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.envelope-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 175px solid transparent;
+    border-right: 175px solid transparent;
+    border-top: 130px solid var(--secondary);
+    transform-origin: top;
+    transition: transform 0.5s ease 0.3s;
+    z-index: 3;
+}
+
+.letter {
+    position: absolute;
+    bottom: 10px;
+    left: 5%;
+    width: 90%;
+    height: 85%;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s, z-index 0s 0.6s;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter h1 {
+    color: var(--secondary);
+    font-size: 24px;
+    margin-bottom: 15px;
+    transform: scale(0);
+    transition: transform 0.5s ease 1s;
+}
+
+.letter p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    transform: scale(0);
+    transition: transform 0.5s ease 1.2s;
+}
+
+.btn-open {
+    position: absolute;
+    bottom: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    z-index: 5;
+}
+
+.btn-open:hover {
+    background: #e6b800;
+    transform: translateX(-50%) scale(1.05);
+}
+
+.tag {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    color: #E0B0FF;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    z-index: 4;
+    pointer-events: none;
+    text-align: center;
+    width: 100%;
+}
+
+.envelope-wrapper.open {
+    transform: translateY(50px);
+}
+
+.envelope-wrapper.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-130px) scale(1.05);
+    z-index: 2;
+    height: 110%;
+}
+
+.envelope-wrapper.open .letter h1,
+.envelope-wrapper.open .letter p {
+    transform: scale(1);
+}
+
+.envelope-wrapper.open .tag,
+.envelope-wrapper.open .btn-open {
+    opacity: 0;
+    pointer-events: none;
+}
